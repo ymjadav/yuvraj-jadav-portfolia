@@ -64,8 +64,7 @@ export default function Hero() {
           className="max-w-xl text-base sm:text-lg text-text-muted leading-relaxed mb-8 sm:mb-10"
         >
           I build full-stack web apps, IoT projects, and ML models. Currently
-          pursuing B.E. in Computer Engineering — shipping code from Ahmedabad,
-          India.
+          pursuing B.E. in Computer Engineering - Ahmedabad, India.
         </motion.p>
 
         {/* CTA Buttons */}
