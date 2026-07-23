@@ -37,7 +37,7 @@ export const contact = {
 };
 
 export const about = {
-  narrative: `Ambitious JavaScript developer pursuing a B.E. in Computer Engineering at Sal College of Engineering (2024–2027), with a completed Diploma in Computer Engineering from R. C. Technical Institute (2020–2023). I build full-stack web apps, IoT projects, and ML models — driven by the belief that the best way to learn is to ship. Strong problem-solver, competitive volleyball player, and hackathon participant who thrives in fast-paced, collaborative environments.`,
+  narrative: `Ambitious JavaScript developer pursuing a B.E. in Computer Engineering at Sal College of Engineering (2024–2027), with a completed Diploma in Computer Engineering from R. C. Technical Institute (2020–2023). I build full-stack web apps, IoT projects, and ML models - driven by the belief that the best way to learn is to ship. Strong problem-solver, competitive volleyball player, and hackathon participant who thrives in fast-paced, collaborative environments.`,
   stats: [
     { label: "Years Coding", value: "5+" },
     { label: "Projects Shipped", value: "10+" },
