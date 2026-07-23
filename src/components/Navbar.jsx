@@ -47,13 +47,13 @@ export default function Navbar({ isDark, toggleTheme }) {
         }`}
       >
         <nav
-          className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+          className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4"
           aria-label="Main navigation"
         >
           {/* Logo */}
           <a
             href="#"
-            className="font-mono text-lg font-bold text-accent hover:opacity-80 transition-opacity"
+            className="font-mono text-base sm:text-lg font-bold text-accent hover:opacity-80 transition-opacity"
             aria-label="Go to top"
           >
             <span className="text-text-muted">&gt;</span> {meta.initials}
@@ -120,7 +120,7 @@ export default function Navbar({ isDark, toggleTheme }) {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-40 bg-bg/95 backdrop-blur-xl md:hidden"
           >
-            <nav className="flex h-full flex-col items-center justify-center gap-6">
+            <nav className="flex h-full flex-col items-center justify-center gap-5 px-6">
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.href}
@@ -130,7 +130,7 @@ export default function Navbar({ isDark, toggleTheme }) {
                   exit={{ opacity: 0, y: 20 }}
                   transition={{ delay: i * 0.05 }}
                   onClick={() => setMobileOpen(false)}
-                  className={`font-mono text-2xl transition-colors ${
+                  className={`font-mono text-xl sm:text-2xl transition-colors ${
                     activeSection === link.href.replace("#", "")
                       ? "text-accent"
                       : "text-text-muted hover:text-text"

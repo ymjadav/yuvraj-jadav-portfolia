@@ -5,7 +5,7 @@ import { about, meta, education } from "../data/portfolio.js";
 export default function About() {
   return (
     <SectionWrapper id="about" marker="about_me" title="Who I Am">
-      <div className="grid gap-12 lg:grid-cols-5">
+      <div className="grid gap-8 sm:gap-12 lg:grid-cols-5">
         {/* Photo + Info Column */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -16,7 +16,7 @@ export default function About() {
         >
           {/* Photo placeholder */}
           <div className="relative group">
-            <div className="w-56 h-56 md:w-64 md:h-64 rounded-2xl overflow-hidden border-2 border-border transition-all duration-500 group-hover:border-accent">
+            <div className="w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-2xl overflow-hidden border-2 border-border transition-all duration-500 group-hover:border-accent">
               {/* 
                 TODO: Replace with your actual photo.
                 Place your photo at /public/profile.jpg 
@@ -65,12 +65,12 @@ export default function About() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="lg:col-span-3 space-y-8"
         >
-          <p className="text-lg text-text-muted leading-relaxed">
+          <p className="text-base sm:text-lg text-text-muted leading-relaxed">
             {about.narrative}
           </p>
 
           {/* Stats Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {about.stats.map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -78,9 +78,9 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
-                className="glass-card p-4 text-center transition-all duration-300"
+                className="glass-card p-3 sm:p-4 text-center transition-all duration-300"
               >
-                <p className="font-heading text-3xl text-accent mb-1">
+                <p className="font-heading text-2xl sm:text-3xl text-accent mb-1">
                   {stat.value}
                 </p>
                 <p className="font-mono text-xs text-text-muted uppercase tracking-wider">
@@ -100,7 +100,7 @@ export default function About() {
                 yuvraj.config.js
               </span>
             </div>
-            <pre className="p-4 font-mono text-sm text-text-muted overflow-x-auto">
+            <pre className="p-3 sm:p-4 font-mono text-xs sm:text-sm text-text-muted overflow-x-auto">
               <code>
                 {`const yuvraj = {
   location: "${meta.location}",

@@ -17,14 +17,14 @@ function ProjectCard({ project, index }) {
       {/* Card top accent bar */}
       <div className="h-[2px] w-full bg-gradient-to-r from-accent via-accent-blue to-transparent" />
 
-      <div className="p-6">
+      <div className="p-4 sm:p-6">
         {/* Header */}
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex items-center gap-2">
+        <div className="flex items-start justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2 min-w-0">
             {project.featured && (
-              <FiStar className="h-4 w-4 text-accent fill-accent" aria-label="Featured project" />
+              <FiStar className="h-4 w-4 shrink-0 text-accent fill-accent" aria-label="Featured project" />
             )}
-            <h3 className="font-heading text-lg text-text group-hover:text-accent transition-colors duration-300">
+            <h3 className="font-heading text-base sm:text-lg text-text group-hover:text-accent transition-colors duration-300">
               {project.title}
             </h3>
           </div>
@@ -105,7 +105,7 @@ export default function Projects() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        className="flex flex-wrap gap-2 mb-10"
+        className="flex flex-wrap gap-2 mb-8 sm:mb-10 -mx-1 px-1"
         role="tablist"
         aria-label="Filter projects by technology"
       >
@@ -115,7 +115,7 @@ export default function Projects() {
             role="tab"
             aria-selected={activeFilter === tag}
             onClick={() => setActiveFilter(tag)}
-            className={`font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-300 ${
+            className={`font-mono text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 rounded-lg border transition-all duration-300 ${
               activeFilter === tag
                 ? "bg-accent text-bg border-accent shadow-md shadow-accent-glow"
                 : "bg-transparent text-text-muted border-border hover:border-accent/50 hover:text-text"
@@ -127,7 +127,7 @@ export default function Projects() {
       </motion.div>
 
       {/* Project Grid */}
-      <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, i) => (
             <ProjectCard key={project.title} project={project} index={i} />

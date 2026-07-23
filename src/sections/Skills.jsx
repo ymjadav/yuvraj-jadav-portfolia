@@ -33,7 +33,7 @@ function SkillBar({ name, level, delay }) {
 export default function Skills() {
   return (
     <SectionWrapper id="skills" marker="skill_set" title="Tech Stack">
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="grid gap-6 sm:gap-8 sm:grid-cols-2">
         {skills.map((group, gi) => (
           <motion.div
             key={group.category}
@@ -41,7 +41,7 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: gi * 0.1 }}
-            className="glass-card p-6 transition-all duration-300"
+            className="glass-card p-4 sm:p-6 transition-all duration-300"
           >
             <div className="flex items-center gap-3 mb-6">
               <span className="inline-block h-2 w-2 rounded-full bg-accent animate-pulse-glow" />

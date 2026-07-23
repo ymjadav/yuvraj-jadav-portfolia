@@ -74,6 +74,11 @@ body {
   overflow-x: hidden;
 }
 
+/* Prevent flex/grid children from forcing horizontal scroll */
+.min-w-0 {
+  min-width: 0;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -130,10 +135,17 @@ body {
 /* ─── Section annotation markers ───────────────────────────── */
 .section-marker {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   color: var(--color-text-dim);
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
+}
+
+@media (min-width: 640px) {
+  .section-marker {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+  }
 }
 
 .section-marker::before {
@@ -159,8 +171,14 @@ body {
   background-image:
     linear-gradient(var(--color-border) 1px, transparent 1px),
     linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
-  background-size: 60px 60px;
+  background-size: 40px 40px;
   opacity: 0.3;
+}
+
+@media (min-width: 640px) {
+  .grid-bg {
+    background-size: 60px 60px;
+  }
 }
 
 /* ─── Skill bar styling ────────────────────────────────────── */

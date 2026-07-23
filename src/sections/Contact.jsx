@@ -2,29 +2,62 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiSend, FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin } from "react-icons/fi";
 import SectionWrapper from "../components/SectionWrapper.jsx";
-import { contact, meta } from "../data/portfolio.js";
+import { contact } from "../data/portfolio.js";
 import GitHubStats from "../components/GitHubStats.jsx";
+
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Client-side only — wire up a backend (e.g., Formspree, Netlify Forms) later
-    console.log("Form submitted:", formData);
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
-    setFormData({ name: "", email: "", message: "" });
+
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setStatus("error");
+      return;
+    }
+
+    setStatus("sending");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `Portfolio message from ${formData.name}`,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Failed to send message");
+      }
+
+      setStatus("success");
+      setFormData({ name: "", email: "", message: "" });
+      setTimeout(() => setStatus("idle"), 4000);
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
     <SectionWrapper id="contact" marker="get_in_touch" title="Contact">
-      <div className="grid gap-12 lg:grid-cols-2">
+      <div className="grid gap-8 sm:gap-12 lg:grid-cols-2">
         {/* Left — Info + GitHub */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -33,7 +66,7 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="space-y-8"
         >
-          <p className="text-lg text-text-muted leading-relaxed">
+          <p className="text-base sm:text-lg text-text-muted leading-relaxed">
             I'm always open to discussing new projects, ideas, or opportunities.
             Drop me a message and I'll get back to you.
           </p>
@@ -42,29 +75,29 @@ export default function Contact() {
           <div className="space-y-4">
             <a
               href={`mailto:${contact.email}`}
-              className="flex items-center gap-4 text-text-muted hover:text-accent transition-colors group"
+              className="flex items-center gap-3 sm:gap-4 text-text-muted hover:text-accent transition-colors group min-w-0"
             >
               <span className="flex-shrink-0 w-10 h-10 rounded-lg bg-surface border border-border flex items-center justify-center group-hover:border-accent transition-colors">
                 <FiMail className="h-4 w-4" />
               </span>
-              <span className="font-mono text-sm">{contact.email}</span>
+              <span className="font-mono text-xs sm:text-sm break-all">{contact.email}</span>
             </a>
 
             <a
               href={`tel:${contact.phone}`}
-              className="flex items-center gap-4 text-text-muted hover:text-accent transition-colors group"
+              className="flex items-center gap-3 sm:gap-4 text-text-muted hover:text-accent transition-colors group min-w-0"
             >
               <span className="flex-shrink-0 w-10 h-10 rounded-lg bg-surface border border-border flex items-center justify-center group-hover:border-accent transition-colors">
                 <FiPhone className="h-4 w-4" />
               </span>
-              <span className="font-mono text-sm">{contact.phone}</span>
+              <span className="font-mono text-xs sm:text-sm">{contact.phone}</span>
             </a>
 
-            <div className="flex items-center gap-4 text-text-muted">
+            <div className="flex items-center gap-3 sm:gap-4 text-text-muted min-w-0">
               <span className="flex-shrink-0 w-10 h-10 rounded-lg bg-surface border border-border flex items-center justify-center">
                 <FiMapPin className="h-4 w-4" />
               </span>
-              <span className="font-mono text-sm">{contact.location}</span>
+              <span className="font-mono text-xs sm:text-sm">{contact.location}</span>
             </div>
 
             <div className="flex gap-3 pt-2">
@@ -102,7 +135,7 @@ export default function Contact() {
         >
           <form
             onSubmit={handleSubmit}
-            className="glass-card p-6 md:p-8 space-y-6"
+            className="glass-card p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6"
           >
             <div className="flex items-center gap-2 mb-2">
               <span className="w-3 h-3 rounded-full bg-red-500/70" />
@@ -159,19 +192,31 @@ export default function Contact() {
               />
             </div>
 
+            {status === "error" && (
+              <p className="font-mono text-xs text-red-400">
+                {!WEB3FORMS_ACCESS_KEY
+                  ? "Contact form is not configured yet. Add VITE_WEB3FORMS_ACCESS_KEY to your .env file."
+                  : "Something went wrong. Please try again or email me directly."}
+              </p>
+            )}
+
             <button
               type="submit"
-              disabled={submitted}
+              disabled={status === "sending" || status === "success"}
               className={`w-full inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-mono text-sm font-semibold transition-all duration-300 ${
-                submitted
+                status === "success"
                   ? "bg-accent/20 text-accent border border-accent/30 cursor-default"
-                  : "bg-accent text-bg hover:bg-accent-dim hover:shadow-lg hover:shadow-accent-glow"
+                  : status === "sending"
+                    ? "bg-accent/60 text-bg cursor-wait"
+                    : "bg-accent text-bg hover:bg-accent-dim hover:shadow-lg hover:shadow-accent-glow"
               }`}
             >
-              {submitted ? (
+              {status === "success" ? (
                 <>
                   <span className="text-accent">✓</span> Message Sent!
                 </>
+              ) : status === "sending" ? (
+                <>Sending...</>
               ) : (
                 <>
                   <FiSend className="h-4 w-4" />

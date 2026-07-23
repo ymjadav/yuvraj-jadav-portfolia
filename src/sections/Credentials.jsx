@@ -26,12 +26,12 @@ export default function Credentials() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="flex items-center gap-4 glass-card p-4 transition-all duration-300"
+                className="flex items-center gap-3 sm:gap-4 glass-card p-3 sm:p-4 transition-all duration-300"
               >
-                <span className="flex-shrink-0 w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center">
-                  <FiAward className="h-5 w-5 text-accent" />
+                <span className="flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center">
+                  <FiAward className="h-4 w-4 sm:h-5 sm:w-5 text-accent" />
                 </span>
-                <p className="text-sm text-text">{award.title}</p>
+                <p className="text-sm text-text text-left">{award.title}</p>
               </motion.div>
             ))}
           </div>
