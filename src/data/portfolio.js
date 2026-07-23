@@ -37,7 +37,7 @@ export const contact = {
 };
 
 export const about = {
-  narrative: `Ambitious JavaScript developer pursuing a B.E. in Computer Engineering at Sal College of Engineering (2024–2027), with a completed Diploma in Computer Engineering from R. C. Technical Institute (2020–2023). I build full-stack web apps, IoT projects, and ML models - driven by the belief that the best way to learn is to ship. Strong problem-solver, competitive volleyball player, and hackathon participant who thrives in fast-paced, collaborative environments.`,
+  narrative: `Ambitious JavaScript developer pursuing a B.E. in Computer Engineering at Sal College of Engineering (2024-2027), with a completed Diploma in Computer Engineering from R. C. Technical Institute (2020-2023). I build full-stack web apps, IoT projects, and ML models - driven by the belief that the best way to learn is to ship. Strong problem-solver, competitive volleyball player, and hackathon participant who thrives in fast-paced, collaborative environments.`,
   stats: [
     { label: "Years Coding", value: "5+" },
     { label: "Projects Shipped", value: "10+" },
@@ -88,7 +88,7 @@ export const experience = [
     role: "Software Development Intern",
     company: "Enterprise Minds",
     location: "Pune, Maharashtra",
-    period: "Aug 2023 – Jun 2024",
+    period: "Aug 2023 - Jun 2024",
     description: [
       "Worked as part of a team to develop web applications using JavaScript.",
       "Gained practical experience in software development and web technologies.",
@@ -99,7 +99,7 @@ export const experience = [
     role: "Web Development Intern",
     company: "Nirlom Private Limited",
     location: "Ahmedabad, Gujarat",
-    period: "Apr 2023 – Jun 2023",
+    period: "Apr 2023 - Jun 2023",
     description: [
       "Built web applications using JavaScript, Python and Django.",
       "Worked on basic backend tasks and handled application data.",
@@ -112,12 +112,12 @@ export const education = [
   {
     degree: "B.E. in Computer Engineering",
     institution: "Sal College of Engineering",
-    period: "Jul 2024 – Jun 2027",
+    period: "Jul 2024 - Jun 2027",
   },
   {
     degree: "Diploma in Computer Engineering",
     institution: "R. C. Technical Institute",
-    period: "Jun 2020 – Jul 2023",
+    period: "Jun 2020 - Jul 2023",
   },
 ];
 
