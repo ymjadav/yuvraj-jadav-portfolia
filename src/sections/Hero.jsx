@@ -63,8 +63,10 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.9 }}
           className="max-w-xl text-base sm:text-lg text-text-muted leading-relaxed mb-8 sm:mb-10"
         >
-          I build full-stack web apps, IoT projects, and ML models. Currently
-          pursuing B.E. in Computer Engineering - Ahmedabad, India.
+          I’m a final-year Computer Engineering student at SAL College of
+          Engineering, graduating in 2027. I’m looking for a technology role
+          or internship where I can contribute, learn from a team, and build on
+          my experience.
         </motion.p>
 
         {/* CTA Buttons */}

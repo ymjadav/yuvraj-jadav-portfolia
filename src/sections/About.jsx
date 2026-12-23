@@ -105,10 +105,10 @@ export default function About() {
                 {`const yuvraj = {
   location: "${meta.location}",
   education: "B.E. Computer Engineering",
-  focus: ["Full-Stack Web", "IoT", "ML"],
+  focus: ["Software Development", "Machine Learning", "IoT"],
   languages: ["English", "Gujarati", "Hindi"],
   hobbies: ["Volleyball", "Video Games",
-            "Writing", "Error-Solving"],
+            "Bike Riding", "Writing"],
   currentlyLearning: "Always something new",
 };`}
               </code>

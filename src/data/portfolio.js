@@ -6,24 +6,23 @@
 export const meta = {
   name: "Yuvraj Jadav",
   initials: "YJ",
-  role: "Full-Stack Developer",
+  role: "Computer Engineering Student",
   // Tagline options — pick one or rotate them:
   taglines: [
-    "I build things that work.",
-    "Full-Stack Developer & Problem Solver",
-    "Code. Ship. Iterate.",
+    "Software, machine learning, and IoT.",
+    "Build, test, and keep learning.",
+    "Computer Engineering student, graduating 2027.",
   ],
   // The typing effect in the hero cycles through these:
   typingRoles: [
-    "JavaScript Developer",
-    "Full-Stack Engineer",
-    "React & Node.js Builder",
-    "IoT Tinkerer",
-    "Problem Solver",
+    "Software Development",
+    "Machine Learning Projects",
+    "IoT Projects",
+    "Web Applications",
   ],
   location: "Ahmedabad, Gujarat, India",
   // Replace with your actual resume PDF path in /public:
-  resumeUrl: "/yuvraj-jadav-resume.pdf",
+  resumeUrl: "/yuvraj_jadav_resume.pdf",
   // Replace with your actual profile photo in /public:
   profilePhoto: "/profile.jpg",
 };
@@ -37,61 +36,60 @@ export const contact = {
 };
 
 export const about = {
-  narrative: `Ambitious JavaScript developer pursuing a B.E. in Computer Engineering at Sal College of Engineering (2024-2027), with a completed Diploma in Computer Engineering from R. C. Technical Institute (2020-2023). I build full-stack web apps, IoT projects, and ML models - driven by the belief that the best way to learn is to ship. Strong problem-solver, competitive volleyball player, and hackathon participant who thrives in fast-paced, collaborative environments.`,
+  narrative: `I’ve completed two software internships and lead three academic projects. I also delivered three paid apps for clients: two e-commerce apps and one for a brass-industry business, all built with JavaScript, React, and Supabase. I used GitHub Copilot, Claude, and GPT to help build, test, and improve the client apps. My other projects include machine learning and IoT. Outside tech, I enjoy volleyball, video games, and bike rides.`,
   stats: [
-    { label: "Years Coding", value: "5+" },
-    { label: "Projects Shipped", value: "10+" },
-    { label: "Hackathons", value: "2" },
     { label: "Internships", value: "2" },
+    { label: "Projects Shipped", value: "3" },
+    { label: "Hackathons", value: "2" },
+    { label: "Graduation", value: "2027" },
   ],
 };
 
 export const skills = [
   {
     category: "Languages",
-    items: [
-      { name: "JavaScript", level: 90 },
-      { name: "Python", level: 75 },
-      { name: "C", level: 65 },
-      { name: "C++", level: 60 },
-    ],
+    items: ["JavaScript", "Python", "C", "C++"],
   },
   {
     category: "Frontend",
-    items: [
-      { name: "React.js", level: 85 },
-      { name: "HTML", level: 95 },
-      { name: "CSS", level: 90 },
-    ],
+    items: ["React.js", "HTML", "CSS"],
   },
   {
     category: "Backend & Data",
-    items: [
-      { name: "Node.js", level: 80 },
-      { name: "Django", level: 65 },
-      { name: "MySQL", level: 70 },
-      { name: "Supabase", level: 70 },
-      { name: "SQLite", level: 65 },
-    ],
+    items: ["Node.js", "Django", "MySQL", "Supabase", "SQLite"],
   },
   {
-    category: "Tools",
+    category: "Developer Tools & AI",
     items: [
-      { name: "Git", level: 85 },
-      { name: "GitHub", level: 90 },
+      "Git",
+      "GitHub",
+      "GitHub Copilot",
+      "AI-assisted Development",
+      "OpenAI GPT Models",
+      "Claude Sonnet",
     ],
   },
 ];
 
 export const experience = [
   {
+    role: "Freelance Developer",
+    company: "Independent Client Projects",
+    location: "Ahmedabad, Gujarat, India",
+    period: "Project-based",
+    description: [
+      "Delivered three paid applications for clients: two e-commerce solutions and one application for the brass industry.",
+      "Used AI-powered development tools to support implementation and debugging, with hands-on review and testing.",
+    ],
+    tech: ["JavaScript", "React", "Supabase", "AI-assisted Development"],
+  },
+  {
     role: "Software Development Intern",
     company: "Enterprise Minds",
     location: "Pune, Maharashtra",
     period: "Aug 2023 - Jun 2024",
     description: [
-      "Worked as part of a team to develop web applications using JavaScript.",
-      "Gained practical experience in software development and web technologies.",
+      "Contributed to team development of web applications using JavaScript.",
     ],
     tech: ["JavaScript", "Web Technologies"],
   },
@@ -101,8 +99,8 @@ export const experience = [
     location: "Ahmedabad, Gujarat",
     period: "Apr 2023 - Jun 2023",
     description: [
-      "Built web applications using JavaScript, Python and Django.",
-      "Worked on basic backend tasks and handled application data.",
+      "Built web applications using JavaScript, Python, and Django.",
+      "Handled backend tasks and application data.",
     ],
     tech: ["JavaScript", "Python", "Django"],
   },
@@ -134,7 +132,7 @@ export const projects = [
   {
     title: "Agri-Shop",
     description:
-      "E-commerce web app built with JavaScript, Python, Django, SQLite; implemented authentication, session handling, and backend logic for managing products and user data.",
+      "Built an e-commerce web app with JavaScript, Python, Django, and SQLite, including authentication, session management, and product and user data workflows.",
     tech: ["JavaScript", "Python", "Django", "SQLite"],
     github: "https://github.com/ymjadav/Project-Agri-Shop",
     live: null,
@@ -143,7 +141,7 @@ export const projects = [
   {
     title: "ReWear — Clothing Exchange Platform",
     description:
-      "Web platform using JavaScript + Supabase as backend; authentication, product management, real-time user interactions.",
+      "Built a clothing-exchange platform with JavaScript and Supabase, including authentication, product management, and real-time interactions.",
     tech: ["JavaScript", "Supabase", "Real-time"],
     github: null,
     live: null,
@@ -152,7 +150,7 @@ export const projects = [
   {
     title: "Predicting Fuel Consumption",
     description:
-      "ML model using Python, Pandas, NumPy, Scikit-learn; regression techniques for consumption prediction and accuracy evaluation.",
+      "Built and evaluated a regression model to predict fuel consumption using Python, Pandas, NumPy, and scikit-learn.",
     tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "ML"],
     github: null,
     live: null,
@@ -265,6 +263,7 @@ export const languages = ["English", "Gujarati", "Hindi"];
 export const hobbies = [
   "Volleyball",
   "Video Games",
+  "Bike Riding",
   "Writing",
   "Error-Solving",
 ];
